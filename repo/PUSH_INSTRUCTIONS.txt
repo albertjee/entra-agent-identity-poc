@@ -1,0 +1,113 @@
+================================================================
+GITHUB PUSH INSTRUCTIONS
+entra-agent-identity-poc — Beta 1.0
+Albert Jee | March 2026
+================================================================
+
+OVERVIEW:
+These instructions create a new GitHub repo and push all files
+from your local machine. Run each command in order.
+Uses GitHub CLI (gh) which you already have installed and
+authenticated (albertjee account confirmed active).
+
+================================================================
+STEP 1 — EXTRACT THE ZIP
+================================================================
+
+Extract EntraAgentIdentityPoC_GitHub_Beta1_0.zip to:
+  C:\Git\entra-agent-identity-poc\
+
+After extraction your folder should look like:
+  C:\Git\entra-agent-identity-poc\
+    README.md
+    LICENSE
+    CHANGELOG.md
+    Show-PoCDisclaimer.ps1
+    Script1-HealthyAgentBaseline.ps1
+    Script2-InstructionDriftBlock.ps1
+    Script3-LoopBurnKillSwitch.ps1
+    Script4-PostMortemAudit.ps1
+    \docs\
+      ZeroTrustForAI-Part1.pdf     ← copy from your outputs folder
+      ZeroTrustForAI-Part2.pdf     ← copy from your outputs folder
+    \integrity\
+      CHECKSUMS.md
+      CHECKSUMS_HISTORY.md
+
+IMPORTANT: Copy both PDF files from your outputs folder
+into C:\Git\entra-agent-identity-poc\docs\ BEFORE pushing.
+
+================================================================
+STEP 2 — OPEN TERMINAL AND NAVIGATE
+================================================================
+
+Open Windows Terminal or PowerShell and run:
+
+  cd C:\Git\entra-agent-identity-poc
+
+================================================================
+STEP 3 — INITIALIZE GIT AND CREATE GITHUB REPO
+================================================================
+
+Run these commands ONE AT A TIME:
+
+  git init
+  git add .
+  git commit -m "Initial release: Beta 1.0"
+  gh repo create entra-agent-identity-poc --public --source=. --remote=origin --push
+
+That last command does three things at once:
+  - Creates the repo on GitHub under your albertjee account
+  - Sets it as the remote origin
+  - Pushes all files immediately
+
+================================================================
+STEP 4 — VERIFY
+================================================================
+
+After the push completes, verify at:
+  https://github.com/albertjee/entra-agent-identity-poc
+
+You should see all files and folders listed.
+
+================================================================
+IF STEP 3 FAILS — FALLBACK COMMANDS
+================================================================
+
+If the combined gh command fails, run these separately:
+
+  gh repo create entra-agent-identity-poc --public
+  git remote add origin https://github.com/albertjee/entra-agent-identity-poc.git
+  git branch -M main
+  git push -u origin main
+
+================================================================
+TROUBLESHOOTING
+================================================================
+
+Error: "remote origin already exists"
+  Fix: git remote remove origin
+       then retry from "git remote add origin..."
+
+Error: "Authentication failed"
+  Fix: gh auth login
+       Choose: GitHub.com > HTTPS > Login with browser
+
+Error: "Repository already exists"
+  Fix: The repo name is taken on GitHub.
+       Either delete it in GitHub Settings or use a different name.
+
+================================================================
+AFTER PUSH — TAG THE RELEASE
+================================================================
+
+Tag Beta 1.0 on GitHub so users can always download this
+exact version even if scripts change in future:
+
+  git tag -a v1.0-beta -m "Beta 1.0 initial public release"
+  git push origin v1.0-beta
+
+================================================================
+Author:    Albert Jee | IAM Consultant | Former Microsoft FastTrack Architect
+GitHub:    github.com/albertjee/entra-agent-identity-poc
+================================================================
